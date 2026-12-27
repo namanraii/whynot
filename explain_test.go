@@ -65,3 +65,18 @@ func TestFailedToRunCommandClue(t *testing.T) {
 		t.Errorf("clue = %q, want no clue", got)
 	}
 }
+
+func TestMakeXargsClue(t *testing.T) {
+	for _, output := range []string{
+		"make: faketool: No such file or directory",
+		"make[1]: faketool: No such file or directory",
+		"xargs: faketool: No such file or directory",
+	} {
+		if got := clue(output, failing{code: 127}); !strings.Contains(got, "`faketool`") {
+			t.Errorf("clue(%q) = %q, want it to contain `faketool`", output, got)
+		}
+	}
+	if got := clue("cat: notes.txt: No such file or directory", failing{code: 1}); got != "" {
+		t.Errorf("clue = %q, want no clue", got)
+	}
+}

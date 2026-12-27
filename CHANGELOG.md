@@ -8,6 +8,8 @@ a minor version may change how commands behave.
 ### Fixed
 - `whynot` names the missing program when `timeout` or `nohup` reports that it
   could not run the command.
+- `whynot` names the missing program when `make` or `xargs` reports that it
+  could not find it.
 
 ## 0.6.0 - 2026-12-27
 
